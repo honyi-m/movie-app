@@ -74,22 +74,22 @@ const Detail = () => {
 
         {/* ================= MOBILE LAYOUT ================= */}
         <div className="lg:hidden mt-20 space-y-6">
-          {/* 3 - TITLE */}
+         
           <h1 className="font-inter font-bold text-[32px] leading-tight">
             {movie.title}
           </h1>
 
-          {/* 4 - GENRES */}
+        
           <div className="text-sm text-slate-300">
             {movie.genres?.join(", ") || "-"}
           </div>
 
-          {/* 5 - PLOT */}
+       
           <p className="text-sm leading-relaxed text-slate-200">
             {movie.plot || "-"}
           </p>
 
-          {/* 6 - INFO */}
+          
           <div className="flex gap-3 flex-wrap">
             <div className="px-4 py-2 rounded-lg bg-white/10 text-sm">
               {movie.rated || "-"}
@@ -102,23 +102,22 @@ const Detail = () => {
             </div>
           </div>
 
-          {/* 7 - RATING */}
           <RatingSection movie={movie} />
 
-          {/* 8 - SECOND IMAGE */}
+          
           <img
             src={movie.poster}
             alt={movie.title}
             className="w-[406px] h-[637px] mx-auto rounded-[18px] object-cover"
           />
 
-          {/* 9 - DETAILS TABLE */}
+        
           <DetailRows movie={movie} />
         </div>
 
         {/* ================= DESKTOP LAYOUT ================= */}
         <div className="hidden lg:flex mt-24 gap-10">
-          {/* LEFT */}
+          
           <div className="w-1/3">
             <img
               src={movie.poster}
@@ -128,7 +127,7 @@ const Detail = () => {
             <RatingSection movie={movie} />
           </div>
 
-          {/* RIGHT */}
+          
           <div className="w-2/3">
             <div className="flex items-start justify-between gap-6">
               <h1 className="font-inter font-bold text-[48px] leading-[100%] max-w-[85%]">
@@ -143,7 +142,7 @@ const Detail = () => {
         </div>
       </div>
 
-      {/* 10 - MOBILE FAVORITE BUTTON */}
+      
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 p-4 bg-[#070D23]">
         <button
           onClick={toggleFavorite}

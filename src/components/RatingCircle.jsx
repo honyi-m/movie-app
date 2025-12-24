@@ -7,7 +7,7 @@ const RatingCircle = ({ rating, size = 80, stroke = 6 }) => {
   return (
     <div className="relative flex items-center justify-center">
       <svg width={size} height={size} className="-rotate-90">
-        {/* background */}
+        /* background */
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -17,7 +17,7 @@ const RatingCircle = ({ rating, size = 80, stroke = 6 }) => {
           fill="none"
         />
 
-        {/* progress */}
+        /* progress */
         <circle
           cx={size / 2}
           cy={size / 2}

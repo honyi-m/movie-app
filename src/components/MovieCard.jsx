@@ -54,7 +54,7 @@ const MovieCard = ({ movie, isFav, toggleFavorite, navigate }) => {
             e.stopPropagation();
             toggleFavorite(movie.id);
           }}
-          size={6} // اندازه قلب مثل قبل
+          size={6} 
         />
       </div>
 

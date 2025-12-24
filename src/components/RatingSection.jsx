@@ -27,12 +27,10 @@ const RatingSection = ({ movie }) => {
 
   return (
     <div className="mt-8">
-      {/* MOBILE: one row | DESKTOP: left column */}
+      
       <div className="flex items-center gap-6">
-        {/* Circle */}
         <RatingCircle rating={imdbRatingValue} size={70} stroke={6} />
 
-        {/* IMDB text */}
         <div className="text-sm text-slate-300">
           <div className="text-white font-semibold">
             {imdbVotes}
@@ -40,14 +38,14 @@ const RatingSection = ({ movie }) => {
           <div>ratings on IMDB</div>
         </div>
 
-        {/* Rotten + Metacritic (mobile inline) */}
+
         <div className="ml-auto text-sm text-slate-300 lg:hidden">
           {rtRating && <div>{rtRating} on Rotten Tomatoes</div>}
           {mcRating && <div>{mcRating} on Metacritic</div>}
         </div>
       </div>
 
-      {/* Desktop only */}
+ 
       <div className="hidden lg:block mt-4 text-sm text-slate-300">
         {rtRating && <div>{rtRating} on Rotten Tomatoes</div>}
         {mcRating && <div>{mcRating} on Metacritic</div>}
