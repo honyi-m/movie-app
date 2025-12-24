@@ -22,9 +22,9 @@ const Detail = () => {
 
   const toggleFavorite = () => {
     if (!movie) return;
-    setFavorites(prev =>
+    setFavorites((prev) =>
       prev.includes(movie.id)
-        ? prev.filter(f => f !== movie.id)
+        ? prev.filter((f) => f !== movie.id)
         : [...prev, movie.id]
     );
   };
@@ -36,7 +36,7 @@ const Detail = () => {
   useEffect(() => {
     setLoading(true);
     getMovieDetail(id)
-      .then(res => {
+      .then((res) => {
         if (!res?.data) {
           navigate("/", { replace: true });
           return;
@@ -74,50 +74,27 @@ const Detail = () => {
 
         {/* ================= MOBILE LAYOUT ================= */}
         <div className="lg:hidden mt-20 space-y-6">
-         
-          <h1 className="font-inter font-bold text-[32px] leading-tight">
-            {movie.title}
-          </h1>
+          <h1 className="font-inter font-bold text-[32px] leading-tight">{movie.title}</h1>
+          <div className="text-sm text-slate-300">{movie.genres?.join(", ") || "-"}</div>
+          <p className="text-sm leading-relaxed text-slate-200">{movie.plot || "-"}</p>
 
-        
-          <div className="text-sm text-slate-300">
-            {movie.genres?.join(", ") || "-"}
-          </div>
-
-       
-          <p className="text-sm leading-relaxed text-slate-200">
-            {movie.plot || "-"}
-          </p>
-
-          
           <div className="flex gap-3 flex-wrap">
-            <div className="px-4 py-2 rounded-lg bg-white/10 text-sm">
-              {movie.rated || "-"}
-            </div>
-            <div className="px-4 py-2 rounded-lg bg-white/10 text-sm">
-              {movie.year || "-"}
-            </div>
-            <div className="px-4 py-2 rounded-lg bg-white/10 text-sm">
-              {movie.runtime || "-"}
-            </div>
+            <div className="px-4 py-2 rounded-lg bg-white/10 text-sm">{movie.rated || "-"}</div>
+            <div className="px-4 py-2 rounded-lg bg-white/10 text-sm">{movie.year || "-"}</div>
+            <div className="px-4 py-2 rounded-lg bg-white/10 text-sm">{movie.runtime || "-"}</div>
           </div>
 
           <RatingSection movie={movie} />
-
-          
           <img
             src={movie.poster}
             alt={movie.title}
             className="w-[406px] h-[637px] mx-auto rounded-[18px] object-cover"
           />
-
-        
           <DetailRows movie={movie} />
         </div>
 
         {/* ================= DESKTOP LAYOUT ================= */}
         <div className="hidden lg:flex mt-24 gap-10">
-          
           <div className="w-1/3">
             <img
               src={movie.poster}
@@ -127,12 +104,9 @@ const Detail = () => {
             <RatingSection movie={movie} />
           </div>
 
-          
           <div className="w-2/3">
             <div className="flex items-start justify-between gap-6">
-              <h1 className="font-inter font-bold text-[48px] leading-[100%] max-w-[85%]">
-                {movie.title}
-              </h1>
+              <h1 className="font-inter font-bold text-[48px] leading-[100%] max-w-[85%]">{movie.title}</h1>
               <HeartButton isFav={isFav} onClick={toggleFavorite} size={7} />
             </div>
 
@@ -142,7 +116,6 @@ const Detail = () => {
         </div>
       </div>
 
-      
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 p-4 bg-[#070D23]">
         <button
           onClick={toggleFavorite}

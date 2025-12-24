@@ -80,10 +80,16 @@ const List = () => {
   return (
     <div className="min-h-screen bg-[#070D23] text-white px-4 sm:px-6 lg:px-12">
       <ListHeader query={query} genre={genre} navigate={navigate} />
-      <SearchBar searchValue={searchValue} setSearchValue={setSearchValue} onSearch={handleSearch} />
+      <SearchBar
+        searchValue={searchValue}
+        setSearchValue={setSearchValue}
+        onSearch={handleSearch}
+      />
 
       {loading && <Loading />}
-      {!loading && movies.length === 0 && <p className="text-center text-slate-400 mt-20">No results found</p>}
+      {!loading && movies.length === 0 && (
+        <p className="text-center text-slate-400 mt-20">No results found</p>
+      )}
 
       {!loading && movies.length > 0 && (
         <MovieList
